@@ -7,7 +7,6 @@ import {
   Loader2, PartyPopper, AlertCircle, User, ShieldCheck, Briefcase,
   GraduationCap, ClipboardCheck,
 } from 'lucide-react'
-import { ROLES_OPEN } from '@/lib/jobs'
 import type { Job } from '@/lib/jobs'
 
 /* Reuses the volunteer endpoint unless a careers-specific one is set.
@@ -249,7 +248,7 @@ export default function ApplyForm({ job }: { job: Job }) {
   }
 
   /* Applications closed */
-  if (!ROLES_OPEN) {
+  if (job.closed) {
     return (
       <div style={{ background: '#f8fafc', minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '80px 20px' }}>
         <div style={{ maxWidth: 560, textAlign: 'center', background: '#fff', borderRadius: 20, padding: '56px 40px', border: `1px solid ${C.line}`, boxShadow: '0 20px 60px rgba(1,2,241,0.10)' }}>

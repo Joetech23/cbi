@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { Briefcase, Send, HeartHandshake, ArrowRight, CalendarClock, MapPin, Clock } from 'lucide-react'
 import PageHero from '@/components/layout/PageHero'
-import { JOBS, VOLUNTEER_OPEN, ROLES_OPEN } from '@/lib/jobs'
+import { OPEN_JOBS, OPEN_ROLE_COUNT, VOLUNTEER_OPEN } from '@/lib/jobs'
 
 const BENEFITS = [
   { title: 'Purposeful Work',       desc: "Every role directly contributes to humanitarian programs for Nigeria's most vulnerable." },
@@ -122,20 +122,20 @@ export default function CareersPage() {
                 <p style={{
                   fontFamily: 'var(--font-space, monospace)',
                   fontSize: 18, fontWeight: 700, color: '#010278', lineHeight: 1,
-                }}>{ROLES_OPEN ? JOBS.length : 0}</p>
+                }}>{OPEN_ROLE_COUNT}</p>
                 <p style={{
                   fontFamily: 'var(--font-jakarta, sans-serif)',
                   fontSize: 11, color: '#94a3b8', fontWeight: 700, marginTop: 4,
                   letterSpacing: '0.08em', textTransform: 'uppercase',
-                }}>{ROLES_OPEN && JOBS.length === 1 ? 'Open position' : 'Open positions'}</p>
+                }}>{OPEN_ROLE_COUNT === 1 ? 'Open position' : 'Open positions'}</p>
               </div>
             </div>
           </div>
 
           {/* Open roles */}
-          {ROLES_OPEN ? (
+          {OPEN_ROLE_COUNT > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              {JOBS.map(job => (
+              {OPEN_JOBS.map(job => (
                 <Link key={job.slug} href={`/careers/${job.slug}`} className="job-card" style={{
                   display: 'block', textDecoration: 'none', color: 'inherit',
                   background: 'white', borderRadius: 16, padding: '28px 32px',

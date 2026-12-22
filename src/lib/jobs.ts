@@ -41,6 +41,8 @@ export interface Job {
   coreRequirement?: string
   /** The advert asks for CV + cover letter merged into one PDF. */
   singlePdf:   boolean
+  /** Closed to applications. The advert stays readable at its URL. */
+  closed?:     boolean
   screening:   ScreeningQuestion[]
 }
 
@@ -93,6 +95,7 @@ export const JOBS: Job[] = [
     ],
     coreRequirement: 'Management skills + Agricultural skills.',
     singlePdf: true,
+    closed:    true,
     screening: [
       {
         key: 'residentYobe', label: 'Are you currently resident in Yobe State?',
@@ -180,6 +183,7 @@ export const JOBS: Job[] = [
       },
     ],
     singlePdf: false,
+    closed:    true,
     screening: [
       { key: 'preferredLga', label: 'Which LGA are you applying for?', options: ['Bade', 'Jakusko', 'Either'], required: true },
       {
@@ -253,6 +257,7 @@ export const JOBS: Job[] = [
       },
     ],
     singlePdf: true,
+    closed:    true,
     screening: [
       {
         key: 'residentYobe', label: 'Are you resident in — or willing to relocate to — Yobe State?',
@@ -335,6 +340,7 @@ export const JOBS: Job[] = [
       },
     ],
     singlePdf: true,
+    closed:    true,
     screening: [
       {
         key: 'residentYobe', label: 'Are you resident in — or willing to fully relocate to — Yobe State?',
@@ -351,17 +357,113 @@ export const JOBS: Job[] = [
       { key: 'northEastExperience', label: 'Worked with communities in Yobe or the North-East?', options: YES_NO, required: false },
     ],
   },
+
+  /* ─── 5. WASH Assistant ───────────────────────────────────── */
+  {
+    slug:      'wash-assistant',
+    title:     'WASH Assistant',
+    titleTail: '(Contract)',
+    summary:   'Supervise borehole rehabilitation, latrine construction and chlorination, and lead hygiene promotion and community engagement in Geidam.',
+    location:  'Geidam, Yobe State',
+    duration:  'Contract',
+    deadline:  '31st December 2026',
+    facts: [
+      { icon: 'briefcase',  label: 'Job Title',    value: 'WASH Assistant (Contract)' },
+      { icon: 'department', label: 'Department',   value: 'WASH' },
+      { icon: 'reports',    label: 'Reporting To', value: 'Project Officer' },
+      { icon: 'location',   label: 'Duty Station', value: 'Geidam, Yobe State' },
+      { icon: 'clock',      label: 'Vacancy',      value: '1 position, contract' },
+      { icon: 'deadline',   label: 'Deadline',     value: '31st December 2026 (rolling basis)' },
+    ],
+    purpose: 'The WASH Assistant supports the effective implementation of CBI\u2019s Water, Sanitation and Hygiene projects at community level. Based in the project location, the role supervises borehole rehabilitation, latrine construction and water chlorination; monitors hygiene promotion; mobilises and engages communities for regular environmental sanitation; and coordinates field activities with community structures and humanitarian partners, ensuring services are delivered on time, to standard, and in a dignified, safe and inclusive manner.',
+    responsibilities: [
+      'Supervise the rehabilitation of boreholes and water points, ensuring work follows the bill of quantities, technical specifications and agreed timelines, and that water quality is safe for users',
+      'Supervise the construction of latrines and other sanitation facilities, ensuring quality, safety, and accessibility for women, girls, children and persons with disabilities',
+      'Supervise water chlorination at household, water point and system level, and conduct routine water quality checks including free residual chlorine testing, in line with Sphere and national standards',
+      'Monitor hygiene promotion activities covering handwashing, safe water handling and storage, menstrual hygiene management and community hygiene sessions, and support hygiene promoters',
+      'Mobilise communities for regular environmental sanitation such as clean-up campaigns, solid waste management and drainage clearance',
+      'Ensure active community engagement, including forming and supporting WASH Committees (WASHCOMs), community consultations and Accountability to Affected Populations (AAP) mechanisms',
+      'Coordinate field activities, including scheduling, field logistics and the work of artisans, contractors, hygiene promoters and community volunteers',
+      'Attend WASH sector and other coordination meetings with humanitarian partners, government agencies and community structures, and share updates with the team',
+      'Prepare and submit timely, accurate weekly, monthly and ad hoc reports to the Project Officer, including field updates, challenges and beneficiary feedback',
+      'Collect, verify and maintain field data and records such as attendance sheets, facility checklists, photos and distribution records to support monitoring, reporting and learning',
+      'Support baseline assessments, post-distribution and post-construction monitoring, and community feedback and complaints mechanisms',
+      'Support capacity building of WASHCOMs, caretakers and hygiene promoters on the operation, maintenance and sustainability of WASH facilities',
+      'Uphold CBI policies and humanitarian principles, including PSEA, safeguarding, Do No Harm, gender and inclusion, and safety and security protocols',
+      'Be willing to live and work in the project location for the duration of the assignment',
+      'Perform any other related duties assigned by the Project Officer or WASH Officer',
+    ],
+    qualifications: [
+      {
+        heading: 'Education',
+        items: ['OND, HND or Bachelor\u2019s degree in Water Resources, Civil or Environmental Engineering, Environmental Health, Public Health, Social Sciences, Development Studies or a related field'],
+      },
+      {
+        heading: 'Experience',
+        items: [
+          'Minimum of 3 years of WASH implementation experience in a humanitarian or development setting, including supervision of borehole rehabilitation, latrine construction, chlorination and hygiene promotion',
+          'Demonstrated knowledge of report writing, including timely field, activity and progress reports',
+          'Demonstrated knowledge of community mobilisation and engagement, including working with community leaders, WASHCOMs and volunteers',
+          'Experience with INGOs, NNGOs, UN agencies or government institutions in northeast Nigeria is an added advantage',
+          'Knowledge of WASH minimum standards (Sphere), water quality testing and chlorination, and the WASH sector coordination structure',
+        ],
+      },
+      {
+        heading: 'Skills & Competencies',
+        items: [
+          'Practical knowledge of borehole rehabilitation, latrine construction and water chlorination supervision',
+          'Strong verbal and written communication, with clear, accurate and timely reporting',
+          'Community mobilisation, engagement and facilitation skills',
+          'Ability to read cultural and social context and reflect it in programming',
+          'Attention to detail, able to follow procedures, prioritise and meet deadlines',
+          'Strong interpersonal skills across cross-cultural and diverse teams',
+          'Computer literacy in Microsoft Word, Excel and email, and ownership of a functional laptop or computer',
+        ],
+      },
+      {
+        heading: 'Language',
+        items: [
+          'Fluent spoken and written English',
+          'Fluent spoken Hausa, Fulfulde and/or Kanuri',
+        ],
+      },
+      {
+        heading: 'Other',
+        items: [
+          'Willingness to live and work in Geidam for the duration of the assignment',
+          'Resilience in remote and challenging field environments, and under pressure with minimum supervision',
+        ],
+      },
+    ],
+    singlePdf: false,
+    screening: [
+      {
+        key: 'relocateGeidam', label: 'Are you willing to live and work in Geidam, Yobe State for the assignment?',
+        hint: 'The role is based in the project location.',
+        options: YES_NO, required: true, warnOn: 'No',
+        warning: 'This role requires living and working in the project location. You may still apply, but please explain your situation in your cover letter.',
+      },
+      { key: 'washExperience',       label: 'Do you have at least 3 years of WASH implementation experience?', options: YES_NO, required: true },
+      { key: 'supervisionExperience', label: 'Have you supervised borehole rehabilitation or latrine construction?', options: YES_NO, required: true },
+      { key: 'chlorination',         label: 'Experience with water chlorination and water quality testing (free residual chlorine)?', options: YES_NO, required: true },
+      { key: 'laptop',               label: 'Do you own a functional laptop or computer?', hint: 'Required for this role.', options: YES_NO, required: true },
+      { key: 'englishFluency',       label: 'English fluency (spoken and written)', options: FLUENCY, required: true },
+      { key: 'hausaFluency',         label: 'Hausa fluency (spoken)', options: FLUENCY, required: true },
+      { key: 'otherLanguages',       label: 'Do you also speak Fulfulde and/or Kanuri?', hint: 'An added advantage.', options: YES_NO, required: false },
+      { key: 'northEastExperience',  label: 'Have you worked with an INGO, NNGO, UN agency or government institution in northeast Nigeria?', options: YES_NO, required: false },
+    ],
+  },
 ]
 
 export function getJob(slug: string): Job | undefined {
   return JOBS.find(j => j.slug === slug)
 }
 
-/** Recruitment for the 2026 roles has closed; set back to true to reopen them. */
-export const ROLES_OPEN = false
+/** Roles still accepting applications. Closed adverts stay readable at their URLs. */
+export const OPEN_JOBS = JOBS.filter(j => !j.closed)
 
-/** 0 while recruitment is closed, so banners and counters hide themselves. */
-export const OPEN_ROLE_COUNT = ROLES_OPEN ? JOBS.length : 0
+/** Drives the careers counter, the header bar and the home-page strip. */
+export const OPEN_ROLE_COUNT = OPEN_JOBS.length
 
 /** The 2026 call for volunteers has closed; set back to true to reopen it. */
 export const VOLUNTEER_OPEN = false

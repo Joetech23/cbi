@@ -5,7 +5,7 @@ import {
   ChevronLeft, CalendarClock, MapPin, Clock, Briefcase,
   Users, Check, ShieldCheck, Mail, ArrowRight, Sprout, Megaphone,
 } from 'lucide-react'
-import { JOBS, getJob, ROLES_OPEN, type JobFact } from '@/lib/jobs'
+import { JOBS, OPEN_JOBS, getJob, type JobFact } from '@/lib/jobs'
 
 /* ─────────────────────────────────────────────────────────────
    Tokens — matched to /careers/volunteer
@@ -101,7 +101,7 @@ export default async function JobAdvertPage({ params }: Props) {
   const job = getJob(role)
   if (!job) notFound()
 
-  const others = JOBS.filter(j => j.slug !== job.slug)
+  const others = OPEN_JOBS.filter(j => j.slug !== job.slug)
 
   return (
     <div style={{ background: '#f8fafc' }}>
@@ -211,7 +211,7 @@ export default async function JobAdvertPage({ params }: Props) {
             )}
 
             <div>
-{ROLES_OPEN ? (
+{!job.closed ? (
               <>
               <SectionTitle>How to Apply</SectionTitle>
               <p style={{ fontFamily: F, fontSize: 15, color: '#475569', lineHeight: 1.8, margin: '0 0 10px' }}>
